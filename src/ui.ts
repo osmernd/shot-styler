@@ -1,7 +1,8 @@
 /**
- * UI iframe entry point — Phase 3 complete.
+ * UI iframe entry point — Phase 3 + Phase 4 complete.
  *
  * Handles:
+ * - Dark/light theme detection (NFR-ACC-04)
  * - DOM element references and form state
  * - Incoming messages from the plugin sandbox (settings, selection, next number, results)
  * - Outgoing messages to the plugin sandbox (createStyles, updateSettings, requestNextNumber)
@@ -10,6 +11,25 @@
 
 import { PluginToUIMessage, UIToPluginMessage } from './types/messages';
 import { Settings } from './types/settings';
+
+// ─── Theme Detection (NFR-ACC-04) ────────────────────────────────
+
+/**
+ * Detects the current Figma theme and applies the data-theme attribute.
+ * Figma's iframe inherits the system dark mode preference.
+ */
+function applyTheme(): void {
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+}
+
+// Apply on load
+applyTheme();
+
+// Listen for system theme changes
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  applyTheme();
+});
 
 // ─── DOM References ──────────────────────────────────────────────
 

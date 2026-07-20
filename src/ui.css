@@ -314,3 +314,51 @@ body {
   outline: 2px solid var(--border-focus);
   outline-offset: 1px;
 }
+
+/* ─── Dark Theme (NFR-ACC-04) ────────────────────────────────────── */
+
+[data-theme="dark"] {
+  /* Surfaces */
+  --bg-primary: #2c2c2c;
+  --bg-secondary: #383838;
+  --bg-input: #383838;
+  --bg-hover: #444444;
+
+  /* Text */
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0a0;
+  --text-placeholder: #666666;
+  --text-readonly: #888888;
+
+  /* Borders */
+  --border-color: #4a4a4a;
+  --border-focus: #0d99ff;
+
+  /* Accent (brighter for dark backgrounds) */
+  --accent: #18a0fb;
+  --accent-hover: #3db8ff;
+  --accent-active: #0d99ff;
+  --accent-text: #ffffff;
+
+  /* Status (slightly brighter for dark backgrounds) */
+  --success: #1bc47d;
+  --warning: #ffb938;
+  --error: #ff6c4a;
+}
+
+/* Dark mode: update the select chevron color */
+[data-theme="dark"] .field__select {
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23a0a0a0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Dark mode: adjust hover border */
+[data-theme="dark"] .field__input:hover,
+[data-theme="dark"] .field__select:hover {
+  border-color: #5a5a5a;
+}
+
+/* Dark mode: focus ring glow */
+[data-theme="dark"] .field__input:focus,
+[data-theme="dark"] .field__select:focus {
+  box-shadow: 0 0 0 2px rgba(13, 153, 255, 0.25);
+}

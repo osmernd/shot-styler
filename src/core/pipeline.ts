@@ -6,6 +6,8 @@
  * (NFR-PERF-05), wraps each node in try/catch (FR-ERR-01), and sends
  * progress messages back to the UI.
  *
+ * Phase 4 refactor: uses extracted duplicates module.
+ *
  * Requirements: agent.md §3 pipeline steps 1–8
  */
 
@@ -16,6 +18,7 @@ import { validateImageFills, getFirstImagePaint } from './validation';
 import { getNextNumber } from './counter';
 import { formatStyleName, formatNumber } from './naming';
 import { createStyleForNode, applyExistingStyle } from './styleCreator';
+import { buildHashMap, findExistingStyle, registerStyle } from './duplicates';
 
 /** Summary returned after pipeline execution. */
 export interface PipelineResult {
@@ -23,26 +26,6 @@ export interface PipelineResult {
   skipped: number;
   reused: number;
   reasons: string[];
-}
-
-/**
- * Builds a hash map of imageHash → PaintStyle for duplicate detection.
- * Only includes styles whose first paint is an IMAGE type.
- */
-function buildHashMap(): Map<string, PaintStyle> {
-  const map = new Map<string, PaintStyle>();
-  const styles = figma.getLocalPaintStyles();
-
-  for (const style of styles) {
-    if (style.paints.length > 0 && style.paints[0].type === 'IMAGE') {
-      const imagePaint = style.paints[0] as ImagePaint;
-      if (imagePaint.imageHash) {
-        map.set(imagePaint.imageHash, style);
-      }
-    }
-  }
-
-  return map;
 }
 
 /**
@@ -112,6 +95,7 @@ export function runPipeline(settings: Settings): PipelineResult {
   let nextNumber = getNextNumber(settings.folder, settings.baseName);
 
   // ── Step 5: (Optional) Build hash map for duplicate detection ─
+  // Uses extracted duplicates module (FR-DUP-02–04)
   let hashMap: Map<string, PaintStyle> | null = null;
   if (settings.duplicateDetection) {
     hashMap = buildHashMap();
@@ -127,16 +111,16 @@ export function runPipeline(settings: Settings): PipelineResult {
     sendToUI({ type: 'progress', current: i + 1, total });
 
     try {
-      // Check for duplicate (if enabled)
+      // FR-DUP-03: Check for duplicate (if enabled)
       if (hashMap) {
         const fills = (node as GeometryMixin).fills as ReadonlyArray<Paint>;
         const imagePaint = getFirstImagePaint(fills);
 
         if (imagePaint && imagePaint.imageHash) {
-          const existingStyle = hashMap.get(imagePaint.imageHash);
+          const existingStyle = findExistingStyle(hashMap, imagePaint.imageHash);
 
           if (existingStyle) {
-            // Reuse existing style — do NOT increment counter (FR-DUP-04)
+            // FR-DUP-04: Reuse existing style — do NOT increment counter
             if (settings.autoApply) {
               applyExistingStyle(node, existingStyle);
             }
@@ -156,18 +140,18 @@ export function runPipeline(settings: Settings): PipelineResult {
 
       const newStyle = createStyleForNode(node, styleName, settings.autoApply);
 
-      // If duplicate detection is on, register the new style in the hash map
+      // Register in hash map for intra-run duplicate detection
       if (hashMap && newStyle.paints.length > 0) {
         const paint = newStyle.paints[0] as ImagePaint;
         if (paint.imageHash) {
-          hashMap.set(paint.imageHash, newStyle);
+          registerStyle(hashMap, paint.imageHash, newStyle);
         }
       }
 
       nextNumber++;
       result.created++;
     } catch (err) {
-      // FR-ERR-01: skip failing node, log reason, continue
+      // FR-ERR-01: skip failing node, log reason, continue processing
       const message = err instanceof Error ? err.message : String(err);
       result.skipped++;
       result.reasons.push(`Failed on "${node.name}": ${message}`);
