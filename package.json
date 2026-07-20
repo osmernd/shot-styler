@@ -1,0 +1,15 @@
+{
+  "name": "shot-styles",
+  "version": "1.0.0",
+  "description": "A Figma plugin that automatically converts selected image fills into reusable Paint Styles with sequential naming.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
