@@ -12,12 +12,12 @@
 
 | Phase | Status | Progress | Tasks |
 |---|---|---|---|
-| Phase 1 — Scaffold | 🔲 Not Started | 0/6 | [Jump ↓](#phase-1--project-scaffold) |
+| Phase 1 — Scaffold | 🔄 In Progress | 3/6 | [Jump ↓](#phase-1--project-scaffold) |
 | Phase 2 — Core Engine | 🔲 Not Started | 0/12 | [Jump ↓](#phase-2--core-engine) |
 | Phase 3 — UI Layer | 🔲 Not Started | 0/9 | [Jump ↓](#phase-3--ui-layer) |
 | Phase 4 — Persistence & Polish | 🔲 Not Started | 0/8 | [Jump ↓](#phase-4--persistence--polish) |
 | Phase 5 — Testing & Release | 🔲 Not Started | 0/8 | [Jump ↓](#phase-5--testing--release) |
-| **Total** | | **0/43** | |
+| **Total** | | **3/43** | |
 
 ---
 
@@ -25,9 +25,9 @@
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 1.1 | Initialize git repository | `[ ]` | — | `.gitignore` for node_modules, dist |
-| 1.2 | `npm init` + install dev dependencies | `[ ]` | NFR-MNT-01 | typescript, @figma/plugin-typings, esbuild |
-| 1.3 | Configure `tsconfig.json` (strict mode) | `[ ]` | NFR-MNT-01 | `strict: true`, target ES2020 |
+| 1.1 | Initialize git repository | `[x]` | — | `.gitignore` for node_modules, dist |
+| 1.2 | `npm init` + install dev dependencies | `[x]` | NFR-MNT-01 | typescript, @figma/plugin-typings, esbuild |
+| 1.3 | Configure `tsconfig.json` (strict mode) | `[x]` | NFR-MNT-01 | `strict: true`, target ES2020 |
 | 1.4 | Configure bundler (esbuild) | `[ ]` | — | Separate builds for code.ts and ui.ts |
 | 1.5 | Create `manifest.json` | `[ ]` | — | Plugin name, API version, main/ui paths |
 | 1.6 | Create entry files (`code.ts`, `ui.html`, `ui.ts`, `ui.css`) | `[ ]` | NFR-MNT-02 | Minimal shell that opens empty window |
