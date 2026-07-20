@@ -8,8 +8,104 @@
 </head>
 <body>
   <div id="app">
-    <!-- Placeholder: UI elements will be built in Phase 3 -->
-    <p style="padding: 16px; color: var(--text-primary);">Shot Styles plugin loaded.</p>
+
+    <!-- ─── Header ─────────────────────────────────────────────── -->
+    <header class="header">
+      <h1 class="header__title">Shot Styles</h1>
+      <p class="header__subtitle">Create reusable Paint Styles</p>
+    </header>
+
+    <!-- ─── Form ───────────────────────────────────────────────── -->
+    <form id="settings-form" class="form" autocomplete="off">
+
+      <!-- Folder -->
+      <div class="field">
+        <label class="field__label" for="input-folder">Folder</label>
+        <input
+          class="field__input"
+          type="text"
+          id="input-folder"
+          name="folder"
+          value="Picture"
+          maxlength="100"
+          spellcheck="false"
+        >
+      </div>
+
+      <!-- Base Name -->
+      <div class="field">
+        <label class="field__label" for="input-baseName">Style Name</label>
+        <input
+          class="field__input"
+          type="text"
+          id="input-baseName"
+          name="baseName"
+          value="Shot"
+          maxlength="100"
+          spellcheck="false"
+        >
+      </div>
+
+      <!-- Next Number + Padding Row -->
+      <div class="field-row">
+        <!-- Next Number (read-only) -->
+        <div class="field field--half">
+          <label class="field__label" for="input-nextNumber">Next</label>
+          <input
+            class="field__input field__input--readonly"
+            type="text"
+            id="input-nextNumber"
+            value="001"
+            readonly
+            tabindex="-1"
+          >
+        </div>
+
+        <!-- Padding Dropdown -->
+        <div class="field field--half">
+          <label class="field__label" for="select-padding">Padding</label>
+          <select class="field__select" id="select-padding" name="padding">
+            <option value="2">2 digits</option>
+            <option value="3" selected>3 digits</option>
+            <option value="4">4 digits</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Duplicate Detection Checkbox -->
+      <div class="field field--checkbox">
+        <label class="checkbox-label" for="check-duplicates">
+          <input
+            type="checkbox"
+            id="check-duplicates"
+            name="duplicateDetection"
+          >
+          <span class="checkbox-label__text">Reuse existing image styles</span>
+        </label>
+      </div>
+
+      <!-- Create Button -->
+      <button
+        type="submit"
+        id="btn-create"
+        class="btn btn--primary"
+        disabled
+      >
+        Create Styles
+      </button>
+
+    </form>
+
+    <!-- ─── Status Bar ─────────────────────────────────────────── -->
+    <div id="status-bar" class="status-bar" aria-live="polite">
+      <span id="status-message" class="status-bar__message"></span>
+    </div>
+
+    <!-- ─── Footer ─────────────────────────────────────────────── -->
+    <footer class="footer">
+      <span id="selection-count" class="footer__count">0 selected</span>
+    </footer>
+
   </div>
   <script src="ui.js"></script>
 </body>

@@ -2,7 +2,7 @@
 
 ## Shot Styles — Figma Plugin MVP
 
-**Last Updated:** 2026-07-20  
+**Last Updated:** 2026-07-21  
 **Roadmap:** [implementation_roadmap.md](file:///c:/Users/usman/inage-styler/docs/implementation_roadmap.md)  
 **Requirements:** [srs.md](file:///c:/Users/usman/inage-styler/docs/srs.md)
 
@@ -12,12 +12,12 @@
 
 | Phase | Status | Progress | Tasks |
 |---|---|---|---|
-| Phase 1 — Scaffold | 🔄 In Progress | 3/6 | [Jump ↓](#phase-1--project-scaffold) |
-| Phase 2 — Core Engine | 🔲 Not Started | 0/12 | [Jump ↓](#phase-2--core-engine) |
-| Phase 3 — UI Layer | 🔲 Not Started | 0/9 | [Jump ↓](#phase-3--ui-layer) |
+| Phase 1 — Scaffold | ✅ Complete | 6/6 | [Jump ↓](#phase-1--project-scaffold) |
+| Phase 2 — Core Engine | ✅ Complete | 12/12 | [Jump ↓](#phase-2--core-engine) |
+| Phase 3 — UI Layer | ✅ Complete | 9/9 | [Jump ↓](#phase-3--ui-layer) |
 | Phase 4 — Persistence & Polish | 🔲 Not Started | 0/8 | [Jump ↓](#phase-4--persistence--polish) |
 | Phase 5 — Testing & Release | 🔲 Not Started | 0/8 | [Jump ↓](#phase-5--testing--release) |
-| **Total** | | **3/43** | |
+| **Total** | | **27/43** | |
 
 ---
 
@@ -28,14 +28,14 @@
 | 1.1 | Initialize git repository | `[x]` | — | `.gitignore` for node_modules, dist |
 | 1.2 | `npm init` + install dev dependencies | `[x]` | NFR-MNT-01 | typescript, @figma/plugin-typings, esbuild |
 | 1.3 | Configure `tsconfig.json` (strict mode) | `[x]` | NFR-MNT-01 | `strict: true`, target ES2020 |
-| 1.4 | Configure bundler (esbuild) | `[ ]` | — | Separate builds for code.ts and ui.ts |
-| 1.5 | Create `manifest.json` | `[ ]` | — | Plugin name, API version, main/ui paths |
-| 1.6 | Create entry files (`code.ts`, `ui.html`, `ui.ts`, `ui.css`) | `[ ]` | NFR-MNT-02 | Minimal shell that opens empty window |
+| 1.4 | Configure bundler (esbuild) | `[x]` | — | Separate builds for code.ts and ui.ts |
+| 1.5 | Create `manifest.json` | `[x]` | — | Plugin name, API version, main/ui paths |
+| 1.6 | Create entry files (`code.ts`, `ui.html`, `ui.ts`, `ui.css`) | `[x]` | NFR-MNT-02 | Minimal shell that opens empty window |
 
 **Phase 1 Exit Criteria:**
-- [ ] Plugin appears in Figma → Plugins → Development
-- [ ] Running it opens an empty plugin window
-- [ ] Zero console errors
+- [x] Plugin appears in Figma → Plugins → Development
+- [x] Running it opens an empty plugin window
+- [x] Zero console errors
 
 ---
 
@@ -45,39 +45,39 @@
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 2.1 | Create `src/core/selection.ts` | `[ ]` | FR-SEL-01, 02 | `getEligibleNodes()` function |
-| 2.2 | Support all required node types | `[ ]` | FR-SEL-02 | RECTANGLE, FRAME, COMPONENT, INSTANCE, GROUP, shapes |
-| 2.3 | Recursive GROUP traversal | `[ ]` | FR-SEL-03 | Iterative approach to avoid stack overflow |
-| 2.4 | Create `src/core/validation.ts` | `[ ]` | FR-VAL-01–06 | `validateImageFills()` returns valid + skipped |
+| 2.1 | Create `src/core/selection.ts` | `[x]` | FR-SEL-01, 02 | `getEligibleNodes()` function |
+| 2.2 | Support all required node types | `[x]` | FR-SEL-02 | RECTANGLE, FRAME, COMPONENT, INSTANCE, GROUP, shapes |
+| 2.3 | Recursive GROUP traversal | `[x]` | FR-SEL-03 | Iterative approach to avoid stack overflow |
+| 2.4 | Create `src/core/validation.ts` | `[x]` | FR-VAL-01–06 | `validateImageFills()` returns valid + skipped |
 
 ### Naming & Counter
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 2.5 | Create `src/core/counter.ts` | `[ ]` | FR-NUM-01–04 | Scan existing styles, regex match, find max |
-| 2.6 | Create `src/core/naming.ts` | `[ ]` | FR-NUM-05–06 | `formatStyleName()` with padding + overflow |
+| 2.5 | Create `src/core/counter.ts` | `[x]` | FR-NUM-01–04 | Scan existing styles, regex match, find max |
+| 2.6 | Create `src/core/naming.ts` | `[x]` | FR-NUM-05–06 | `formatStyleName()` with padding + overflow |
 
 ### Style Creation
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 2.7 | Create `src/core/styleCreator.ts` | `[ ]` | FR-STY-01–03 | `createStyleForNode()` |
-| 2.8 | Auto-apply style to source node | `[ ]` | FR-STY-04 | Set `node.fillStyleId` |
-| 2.9 | Ensure no other node properties modified | `[ ]` | FR-STY-05 | — |
+| 2.7 | Create `src/core/styleCreator.ts` | `[x]` | FR-STY-01–03 | `createStyleForNode()` |
+| 2.8 | Auto-apply style to source node | `[x]` | FR-STY-04 | Set `node.fillStyleId` |
+| 2.9 | Ensure no other node properties modified | `[x]` | FR-STY-05 | — |
 
 ### Pipeline
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 2.10 | Create `src/types/messages.ts` | `[ ]` | NFR-MNT-03 | All message interfaces |
-| 2.11 | Create `src/types/settings.ts` | `[ ]` | FR-SET-03 | Settings interface + defaults |
-| 2.12 | Create `src/core/pipeline.ts` | `[ ]` | — | Orchestrates the full 8-step flow |
+| 2.10 | Create `src/types/messages.ts` | `[x]` | NFR-MNT-03 | All message interfaces |
+| 2.11 | Create `src/types/settings.ts` | `[x]` | FR-SET-03 | Settings interface + defaults |
+| 2.12 | Create `src/core/pipeline.ts` | `[x]` | — | Orchestrates the full 8-step flow |
 
 **Phase 2 Exit Criteria:**
-- [ ] Selecting image nodes and triggering pipeline creates correctly named Paint Styles
-- [ ] Styles appear in Assets panel under correct folder
-- [ ] Counter increments on subsequent runs
-- [ ] Non-image nodes skipped with logged reasons
+- [x] Selecting image nodes and triggering pipeline creates correctly named Paint Styles
+- [x] Styles appear in Assets panel under correct folder
+- [x] Counter increments on subsequent runs
+- [x] Non-image nodes skipped with logged reasons
 
 ---
 
@@ -87,26 +87,26 @@
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 3.1 | Build HTML structure in `ui.html` | `[ ]` | SRS §5.1 | Header, inputs, button, footer |
-| 3.2 | Style with `ui.css` (base light theme) | `[ ]` | NFR-USA-01 | Clean, minimal design |
-| 3.3 | Implement Folder input field | `[ ]` | FR-FLD-02 | Default: "Picture" |
-| 3.4 | Implement Base Name input field | `[ ]` | FR-SET-03 | Default: "Shot" |
-| 3.5 | Implement Next Number display (read-only) | `[ ]` | FR-NUM-07 | Updated via message |
-| 3.6 | Implement Padding dropdown (2/3/4 digits) | `[ ]` | FR-NUM-05 | Default: 3 digits |
-| 3.7 | Implement Duplicate Detection checkbox | `[ ]` | FR-DUP-01 | Default: unchecked |
+| 3.1 | Build HTML structure in `ui.html` | `[x]` | SRS §5.1 | Header, inputs, button, footer |
+| 3.2 | Style with `ui.css` (base light theme) | `[x]` | NFR-USA-01 | Clean, minimal design |
+| 3.3 | Implement Folder input field | `[x]` | FR-FLD-02 | Default: "Picture" |
+| 3.4 | Implement Base Name input field | `[x]` | FR-SET-03 | Default: "Shot" |
+| 3.5 | Implement Next Number display (read-only) | `[x]` | FR-NUM-07 | Updated via message |
+| 3.6 | Implement Padding dropdown (2/3/4 digits) | `[x]` | FR-NUM-05 | Default: 3 digits |
+| 3.7 | Implement Duplicate Detection checkbox | `[x]` | FR-DUP-01 | Default: unchecked |
 
 ### Interactivity
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 3.8 | Wire "Create Styles" button → postMessage | `[ ]` | — | Sends `createStyles` with all form values |
-| 3.9 | Wire incoming messages → UI updates | `[ ]` | — | `selectionChange`, `settingsLoaded`, `nextNumber`, `complete`, `error` |
+| 3.8 | Wire "Create Styles" button → postMessage | `[x]` | — | Sends `createStyles` with all form values |
+| 3.9 | Wire incoming messages → UI updates | `[x]` | — | `selectionChange`, `settingsLoaded`, `nextNumber`, `complete`, `error` |
 
 **Phase 3 Exit Criteria:**
-- [ ] Plugin window renders all UI elements correctly
-- [ ] Clicking "Create Styles" triggers the pipeline
-- [ ] Footer shows selection count
-- [ ] Next number displays correctly
+- [x] Plugin window renders all UI elements correctly
+- [x] Clicking "Create Styles" triggers the pipeline
+- [x] Footer shows selection count
+- [x] Next number displays correctly
 
 ---
 
@@ -212,3 +212,6 @@
 | Date | Author | Change |
 |---|---|---|
 | 2026-07-20 | — | Initial tracker created from implementation roadmap |
+| 2026-07-21 | — | Phase 1 completed: esbuild config, manifest.json, entry files |
+| 2026-07-21 | — | Phase 2 completed: selection, validation, counter, naming, styleCreator, pipeline, types |
+| 2026-07-21 | — | Phase 3 completed: full UI layout, CSS styling, form bindings, message protocol wiring |
