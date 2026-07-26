@@ -6,6 +6,15 @@ By participating in this project, you agree to abide by our community code of co
 
 ---
 
+## 🐞 Reporting Bugs & Suggesting Features
+
+We use structured **GitHub Issue Form Templates** to make reporting issues as easy and actionable as possible:
+- **Bug Reports ([BUG])**: When reporting unexpected behavior, please use our Bug Report form. It guides you to include reproduction steps, screenshots/videos, your Figma Desktop App version, and your operating system.
+- **Feature Requests ([FEAT])**: Have an idea for Shot Styles? Use our Feature Request form to describe your pain point, proposed enhancement, and any design mockups.
+- **Security Issues**: Please do **NOT** submit public issues for security vulnerabilities. See our [Security Policy](file:///c:/Users/usman/shot-styler/SECURITY.md) for private reporting channels.
+
+---
+
 ## 🛠️ Getting Started
 
 ### 1. Fork and Clone the Repository
@@ -64,16 +73,22 @@ When contributing code, please align with our established architectural patterns
 
 ---
 
-## ✅ Verification Before Submitting
+## ✅ Verification & Automated CI Checks
 
-Before submitting a Pull Request, please ensure:
-1. **Type Checking**: Run TypeScript compiler checks without emitting files:
+Before submitting a Pull Request, please run our automated quality checks locally to ensure your code passes our **GitHub Actions CI Workflow** (`.github/workflows/ci.yml`):
+1. **Code Linting**: Run ESLint to check for code style and syntax rules:
+   ```bash
+   npx eslint .
+   ```
+2. **Type Checking**: Run TypeScript compiler checks without emitting files:
    ```bash
    npx tsc --noEmit
    ```
    Ensure 0 compiler errors or warnings.
-2. **Bundle Verification**: Run `npm run build` and verify that `dist/code.js`, `dist/ui.js`, and `dist/ui.html` generate cleanly.
-3. **Manual Testing**: Test in Figma Desktop across Light Mode and Dark Mode, verifying that sequential naming, frame name preservation, folder creation, and duplicate detection work as expected.
+3. **Bundle Verification**: Run `npm run build` and verify that `dist/code.js`, `dist/ui.js`, and `dist/ui.html` generate cleanly without bundling errors.
+4. **Manual Testing**: Test in Figma Desktop across Light Mode and Dark Mode, verifying that sequential naming, frame name preservation, folder creation, and duplicate detection work as expected.
+
+When you open a PR or push to `main`, our GitHub CI workflow will automatically run these exact ESLint, TypeScript, and build steps to verify your branch before merging.
 
 ---
 

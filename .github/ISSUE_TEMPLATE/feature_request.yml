@@ -1,0 +1,49 @@
+name: Feature Request
+description: Suggest an idea or new enhancement for Shot Styles
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We love feedback and ideas! Please describe the enhancement you would like to see in **Shot Styles**.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / Pain Point
+      description: Is your feature request related to a specific problem or workflow bottleneck in Figma?
+      placeholder: As a design system manager, I am frustrated when I have to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the solution or new behavior you would like to see in the plugin.
+      placeholder: It would be awesome if Shot Styles could automatically...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you considered any alternative workarounds or other plugins?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context & Mockups
+      description: Add any other context, Figma mockups, or design references about the feature request here.
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Contribution Checklist
+      options:
+        - label: I have searched existing feature requests to make sure this has not already been proposed.
+          required: true
+        - label: I am willing to help test or review this feature if it is implemented.
+          required: false

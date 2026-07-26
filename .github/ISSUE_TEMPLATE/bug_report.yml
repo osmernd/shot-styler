@@ -1,0 +1,77 @@
+name: Bug Report
+description: Report an issue or unexpected behavior in Shot Styles
+title: "[BUG]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug in **Shot Styles**! Please fill out the sections below as clearly as possible.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: When I click Create Styles with "Use frame names" enabled, the plugin...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Please provide step-by-step instructions to reproduce the behavior.
+      placeholder: |
+        1. Create a frame named 'Hero' with an image fill in Figma
+        2. Open Shot Styles and toggle "Use frame names" ON
+        3. Click 'Create Styles'
+        4. See error toast notification...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what actually happened instead?
+      placeholder: Expected the style to be named "Picture/Hero", but instead it created "Picture/Shot 001".
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or Video
+      description: If applicable, add screenshots or screen recordings to help explain your problem.
+
+  - type: input
+    id: figma-version
+    attributes:
+      label: Figma Desktop Version
+      description: What version of Figma are you running? (e.g., v116.15.4)
+      placeholder: "Figma Desktop v..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 / 10
+        - macOS (Apple Silicon M1/M2/M3)
+        - macOS (Intel)
+        - Linux / Browser
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct & Security Checklist
+      options:
+        - label: I confirm this is a public bug report and does NOT contain confidential data or sensitive security vulnerabilities (if reporting a security issue, please see SECURITY.md).
+          required: true
+        - label: I have searched existing issues to ensure this bug has not already been reported.
+          required: true

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A Figma plugin that automatically converts selected image fills into reusable Paint Styles with sequential naming.",
   "license": "ISC",
-  "author": "Osmern D",
+  "author": "Usman Dayyabu (Osmern D)",
   "type": "module",
   "main": "index.js",
   "directories": {

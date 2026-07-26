@@ -27,11 +27,13 @@ Shot Styles is a **100% client-side Figma Plugin**. For security-conscious desig
 
 ## 🚨 Reporting a Vulnerability
 
-If you discover a security vulnerability or data leakage issue in Shot Styles, please do **NOT** report it through public GitHub issues or pull requests.
+If you discover a security vulnerability or data leakage issue in Shot Styles, please do **NOT** report it through public GitHub issues or pull requests. Our repository issue configuration (`.github/ISSUE_TEMPLATE/config.yml`) explicitly redirects security disclosures to private reporting channels.
 
 Instead, please report it privately to the maintainer:
-- **Author**: Osmern D
+- **Author**: Usman Dayyabu (Osmern D)
 - **GitHub**: [@osmernd](https://github.com/osmernd) (Contact via GitHub Private Vulnerability Reporting or direct message)
+- **X / Twitter**: [@osmernd](https://x.com/osmernd) (Direct message)
+- **LinkedIn**: [osmernd](https://linkedin.com/in/osmernd) (Direct message)
 
 ### What to Include in Your Report
 When submitting a report, please include:
@@ -43,5 +45,11 @@ When submitting a report, please include:
 - We will acknowledge receipt of your vulnerability report within **5 business days**.
 - We will provide a status update as we investigate and work on a patch.
 - We will publicly acknowledge your contribution (with your permission) once the vulnerability has been patched and released.
+
+---
+
+## 🤖 Automated CI Security & Quality Checks
+
+To ensure code safety and prevent regressions, all pull requests and commits pushed to `main` undergo automated validation via our **GitHub Actions CI Workflow** (`.github/workflows/ci.yml`). This pipeline automatically runs strict ESLint syntax checks and TypeScript type verification (`npx tsc --noEmit`), guaranteeing that only validated, secure code is merged into the plugin bundle.
 
 Thank you for helping keep Shot Styles and the open-source design community safe! 🔒

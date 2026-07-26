@@ -126,8 +126,11 @@ For deep technical specifications, system diagrams, and implementation logs, ref
 
 ## 👤 Author
 
-**Osmern D**
-- GitHub: [@osmernd](https://github.com/osmernd)
+**Usman Dayyabu (Osmern D)**
+- **GitHub**: [@osmernd](https://github.com/osmernd)
+- **Figma**: [@osmernd](https://figma.com/@osmernd)
+- **X / Twitter**: [@osmernd](https://x.com/osmernd)
+- **LinkedIn**: [osmernd](https://linkedin.com/in/osmernd)
 
 ---
 
