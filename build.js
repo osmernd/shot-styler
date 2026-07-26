@@ -38,11 +38,11 @@ function assembleUI() {
   const assembled = htmlTemplate
     .replace(
       '<link rel="stylesheet" href="ui.css">',
-      `<style>${css}</style>`
+      () => `<style>${css}</style>`
     )
     .replace(
       '<script src="ui.js"></script>',
-      `<script>${js}</script>`
+      () => `<script>${js}</script>`
     );
 
   fs.mkdirSync('dist', { recursive: true });

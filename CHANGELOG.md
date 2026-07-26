@@ -35,3 +35,10 @@ All notable changes to this project will be documented in this file.
 - Added debounced settings updates (300ms) for text input changes (FR-SET-04).
 - Button state management: disabled when no selection or during processing.
 - Status bar with success/error/progress styling and auto-clear.
+
+#### Phase 4 — Persistence & Polish (Complete)
+- Extracted `src/core/storage.ts` — wraps `figma.clientStorage` for robust settings load/save (FR-SET-01, 02).
+- Extracted `src/core/duplicates.ts` — hash map build, lookup, and registration for duplicate image detection (FR-DUP-02, 03, 04).
+- Extracted `src/core/notifications.ts` — centralized wrapper for `figma.notify()` with detailed result formatting (FR-NOT-01–05).
+- Refactored `pipeline.ts` — wrapped node processing in `try/catch` to gracefully skip failing nodes without crashing the batch run (FR-ERR-01–04).
+- Added dark theme support (NFR-ACC-04) — added `[data-theme="dark"]` CSS variables and overrides in `ui.css`, and system preference detection via `window.matchMedia` in `ui.ts`.

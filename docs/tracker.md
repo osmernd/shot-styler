@@ -15,9 +15,9 @@
 | Phase 1 — Scaffold | ✅ Complete | 6/6 | [Jump ↓](#phase-1--project-scaffold) |
 | Phase 2 — Core Engine | ✅ Complete | 12/12 | [Jump ↓](#phase-2--core-engine) |
 | Phase 3 — UI Layer | ✅ Complete | 9/9 | [Jump ↓](#phase-3--ui-layer) |
-| Phase 4 — Persistence & Polish | 🔲 Not Started | 0/8 | [Jump ↓](#phase-4--persistence--polish) |
+| Phase 4 — Persistence & Polish | ✅ Complete | 8/8 | [Jump ↓](#phase-4--persistence--polish) |
 | Phase 5 — Testing & Release | 🔲 Not Started | 0/8 | [Jump ↓](#phase-5--testing--release) |
-| **Total** | | **27/43** | |
+| **Total** | | **35/43** | |
 
 ---
 
@@ -116,35 +116,35 @@
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 4.1 | Create `src/core/storage.ts` | `[ ]` | FR-SET-01 | `loadSettings()` / `saveSettings()` |
-| 4.2 | Load settings on plugin launch | `[ ]` | FR-SET-02 | Populate UI with saved values |
-| 4.3 | Save settings on input change (debounced) | `[ ]` | FR-SET-04 | 300ms debounce |
+| 4.1 | Create `src/core/storage.ts` | `[x]` | FR-SET-01 | `loadSettings()` / `saveSettings()` |
+| 4.2 | Load settings on plugin launch | `[x]` | FR-SET-02 | Populate UI with saved values |
+| 4.3 | Save settings on input change (debounced) | `[x]` | FR-SET-04 | 300ms debounce |
 
 ### Duplicate Detection
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 4.4 | Create `src/core/duplicates.ts` | `[ ]` | FR-DUP-02–04 | Hash map build + lookup |
-| 4.5 | Integrate into pipeline | `[ ]` | FR-DUP-03 | Reuse existing style when match found |
+| 4.4 | Create `src/core/duplicates.ts` | `[x]` | FR-DUP-02–04 | Hash map build + lookup |
+| 4.5 | Integrate into pipeline | `[x]` | FR-DUP-03 | Reuse existing style when match found |
 
 ### Error Handling & Notifications
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 4.6 | Create `src/core/notifications.ts` | `[ ]` | FR-NOT-01–05 | `figma.notify()` wrapper |
-| 4.7 | Add try/catch in pipeline per-node | `[ ]` | FR-ERR-01–04 | Skip failing nodes, continue processing |
+| 4.6 | Create `src/core/notifications.ts` | `[x]` | FR-NOT-01–05 | `figma.notify()` wrapper |
+| 4.7 | Add try/catch in pipeline per-node | `[x]` | FR-ERR-01–04 | Skip failing nodes, continue processing |
 
 ### Theme Support
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 4.8 | Dark/Light mode CSS variables | `[ ]` | NFR-ACC-04 | `:root` + `[data-theme="dark"]` |
+| 4.8 | Dark/Light mode CSS variables | `[x]` | NFR-ACC-04 | `:root` + `[data-theme="dark"]` |
 
 **Phase 4 Exit Criteria:**
-- [ ] Settings persist after close/reopen
-- [ ] Duplicate detection correctly reuses styles
-- [ ] All error scenarios show user-friendly messages
-- [ ] UI is legible in both light and dark mode
+- [x] Settings persist after close/reopen
+- [x] Duplicate detection correctly reuses styles
+- [x] All error scenarios show user-friendly messages
+- [x] UI is legible in both light and dark mode
 
 ---
 
@@ -215,3 +215,4 @@
 | 2026-07-21 | — | Phase 1 completed: esbuild config, manifest.json, entry files |
 | 2026-07-21 | — | Phase 2 completed: selection, validation, counter, naming, styleCreator, pipeline, types |
 | 2026-07-21 | — | Phase 3 completed: full UI layout, CSS styling, form bindings, message protocol wiring |
+| 2026-07-21 | — | Phase 4 completed: extracted storage, notifications, duplicates, added dark mode |

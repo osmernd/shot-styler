@@ -1,11 +1,14 @@
 {
   "name": "Shot Styles",
-  "id": "shot-styles-figma-plugin",
   "api": "1.0.0",
   "main": "dist/code.js",
   "ui": "dist/ui.html",
-  "editorType": ["figma"],
+  "editorType": [
+    "figma"
+  ],
   "networkAccess": {
-    "allowedDomains": []
+    "allowedDomains": [
+      "none"
+    ]
   }
 }
