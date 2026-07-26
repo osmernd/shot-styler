@@ -15,6 +15,10 @@ export interface Settings {
   duplicateDetection: boolean;
   /** Whether to auto-apply the created style back onto the source node. */
   autoApply: boolean;
+  /** Whether to use the selected node's actual name instead of sequential numbering (Phase 6). */
+  useFrameNames: boolean;
+  /** Target group path selected from the group browser (Phase 6). Empty means use the folder input value. */
+  targetGroup: string;
 }
 
 /** Default settings used when no saved state exists (FR-SET-03). */
@@ -24,4 +28,6 @@ export const DEFAULT_SETTINGS: Settings = {
   padding: 3,
   duplicateDetection: false,
   autoApply: true,
+  useFrameNames: false,
+  targetGroup: '',
 };

@@ -14,9 +14,10 @@
  * Escapes special regex characters in folder and baseName.
  */
 function buildPattern(folder: string, baseName: string): RegExp {
-  const escFolder = folder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const cleanFolder = folder.replace(/\/+$/, '').trim();
+  const escFolder = cleanFolder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const escBase = baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`^${escFolder}/${escBase} (\\d+)$`);
+  return cleanFolder ? new RegExp(`^${escFolder}/${escBase} (\\d+)$`) : new RegExp(`^${escBase} (\\d+)$`);
 }
 
 /**

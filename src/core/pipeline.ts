@@ -16,9 +16,10 @@ import { PluginToUIMessage } from '../types/messages';
 import { getEligibleNodes } from './selection';
 import { validateImageFills, getFirstImagePaint } from './validation';
 import { getNextNumber } from './counter';
-import { formatStyleName, formatNumber } from './naming';
+import { formatStyleName, formatFrameStyleName, formatNumber } from './naming';
 import { createStyleForNode, applyExistingStyle } from './styleCreator';
 import { buildHashMap, findExistingStyle, registerStyle } from './duplicates';
+import { getExistingGroups } from './groups';
 
 /** Summary returned after pipeline execution. */
 export interface PipelineResult {
@@ -42,11 +43,11 @@ function sendToUI(message: PluginToUIMessage): void {
  * 1. Gather selection
  * 2. Filter & validate
  * 3. Load settings (passed in as parameter)
- * 4. Detect counter
+ * 4. Resolve folder path & detect counter / collision tracker
  * 5. (Optional) Hash check for duplicates
  * 6. Create styles — one node at a time
  * 7. Persist state (handled by caller in code.ts)
- * 8. Report results
+ * 8. Refresh groups and report results
  *
  * @param settings - The current user settings.
  * @returns A `PipelineResult` summarizing what happened.
@@ -91,11 +92,22 @@ export function runPipeline(settings: Settings): PipelineResult {
     return result;
   }
 
-  // ── Step 4: Detect counter ────────────────────────────────────
-  let nextNumber = getNextNumber(settings.folder, settings.baseName);
+  // ── Step 4: Resolve folder path & counter/collision setup ─────
+  const folderPath = settings.targetGroup || settings.folder;
+  let nextNumber = 0;
+  const existingStyleNames = new Set<string>();
+  const runNames = new Set<string>();
+
+  if (settings.useFrameNames) {
+    // Collect existing style names for collision detection (FR-FRN-06)
+    for (const style of figma.getLocalPaintStyles()) {
+      existingStyleNames.add(style.name.toLowerCase());
+    }
+  } else {
+    nextNumber = getNextNumber(folderPath, settings.baseName);
+  }
 
   // ── Step 5: (Optional) Build hash map for duplicate detection ─
-  // Uses extracted duplicates module (FR-DUP-02–04)
   let hashMap: Map<string, PaintStyle> | null = null;
   if (settings.duplicateDetection) {
     hashMap = buildHashMap();
@@ -130,13 +142,27 @@ export function runPipeline(settings: Settings): PipelineResult {
         }
       }
 
-      // Create new style
-      const styleName = formatStyleName(
-        settings.folder,
-        settings.baseName,
-        nextNumber,
-        settings.padding
-      );
+      // Determine style name based on naming mode
+      let styleName: string;
+      if (settings.useFrameNames) {
+        let attempt = 1;
+        styleName = formatFrameStyleName(folderPath, node.name, attempt);
+        while (
+          existingStyleNames.has(styleName.toLowerCase()) ||
+          runNames.has(styleName.toLowerCase())
+        ) {
+          attempt++;
+          styleName = formatFrameStyleName(folderPath, node.name, attempt);
+        }
+        runNames.add(styleName.toLowerCase());
+      } else {
+        styleName = formatStyleName(
+          folderPath,
+          settings.baseName,
+          nextNumber,
+          settings.padding
+        );
+      }
 
       const newStyle = createStyleForNode(node, styleName, settings.autoApply);
 
@@ -148,7 +174,9 @@ export function runPipeline(settings: Settings): PipelineResult {
         }
       }
 
-      nextNumber++;
+      if (!settings.useFrameNames) {
+        nextNumber++;
+      }
       result.created++;
     } catch (err) {
       // FR-ERR-01: skip failing node, log reason, continue processing
@@ -159,7 +187,13 @@ export function runPipeline(settings: Settings): PipelineResult {
     }
   }
 
-  // ── Step 8: Report results ────────────────────────────────────
+  // ── Step 8: Refresh groups and report results ─────────────────
+  // Broadcast updated group tree to UI (FR-GRP-09)
+  sendToUI({
+    type: 'existingGroups',
+    groups: getExistingGroups(),
+  });
+
   sendToUI({
     type: 'complete',
     created: result.created,
@@ -168,12 +202,14 @@ export function runPipeline(settings: Settings): PipelineResult {
     reasons: result.reasons,
   });
 
-  // Send next number update
-  sendToUI({
-    type: 'nextNumber',
-    next: nextNumber,
-    formatted: formatNumber(nextNumber, settings.padding),
-  });
+  // Send next number update (if in sequential mode)
+  if (!settings.useFrameNames) {
+    sendToUI({
+      type: 'nextNumber',
+      next: nextNumber,
+      formatted: formatNumber(nextNumber, settings.padding),
+    });
+  }
 
   return result;
 }

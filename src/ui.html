@@ -4,10 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shot Styles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="ui.css">
 </head>
 <body>
-  <div id="app">
+  <div id="app" class="app">
 
     <!-- ─── Header ─────────────────────────────────────────────── -->
     <header class="header">
@@ -15,10 +18,47 @@
       <p class="header__subtitle">Create reusable Paint Styles</p>
     </header>
 
+    <div class="divider"></div>
+
     <!-- ─── Form ───────────────────────────────────────────────── -->
     <form id="settings-form" class="form" autocomplete="off">
 
-      <!-- Folder -->
+      <!-- Use Frame Names Toggle (Phase 6) -->
+      <div class="toggle-section">
+        <div class="toggle-row" id="toggle-frame-names" role="switch" aria-checked="false" tabindex="0">
+          <span class="toggle-label">Use frame names</span>
+          <div class="toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+        <p class="helper-text">Your frames' actual names will be used as style names</p>
+      </div>
+
+      <!-- Target Group Browser (Phase 6) -->
+      <div class="group-browser-section">
+        <label class="section-label">Target Group</label>
+        <div class="group-browser-panel" id="group-browser-tree" role="tree" tabindex="0">
+          <!-- Dynamic tree items rendered here by ui.ts -->
+          <div class="empty-state" id="group-empty-state">
+            No style groups yet — create styles to see your groups here
+          </div>
+        </div>
+        <div class="new-folder-row">
+          <button type="button" class="btn-new-folder" id="btn-new-folder">
+            <span>＋</span> New folder…
+          </button>
+          <div class="new-folder-input-wrapper hidden" id="new-folder-input-wrapper">
+            <input type="text" class="field__input field__input--sm" id="input-new-folder" placeholder="e.g. Marketing/Social" spellcheck="false">
+            <button type="button" class="btn-icon" id="btn-add-folder" title="Add folder">✓</button>
+            <button type="button" class="btn-icon btn-icon--cancel" id="btn-cancel-folder" title="Cancel">✕</button>
+          </div>
+        </div>
+        <div class="breadcrumb-bar" id="breadcrumb-bar">
+          <span class="breadcrumb-item breadcrumb-item--root" data-path="">📁 Root</span>
+        </div>
+      </div>
+
+      <!-- Folder Input -->
       <div class="field">
         <label class="field__label" for="input-folder">Folder</label>
         <input
@@ -30,45 +70,50 @@
           maxlength="100"
           spellcheck="false"
         >
+        <p class="helper-text">Use / to create nested folders</p>
+        <p class="warning-text hidden" id="nesting-warning">⚠️ Deep nesting (5+ levels) may be hard to navigate in Figma</p>
       </div>
 
-      <!-- Base Name -->
-      <div class="field">
-        <label class="field__label" for="input-baseName">Style Name</label>
-        <input
-          class="field__input"
-          type="text"
-          id="input-baseName"
-          name="baseName"
-          value="Shot"
-          maxlength="100"
-          spellcheck="false"
-        >
-      </div>
-
-      <!-- Next Number + Padding Row -->
-      <div class="field-row">
-        <!-- Next Number (read-only) -->
-        <div class="field field--half">
-          <label class="field__label" for="input-nextNumber">Next</label>
+      <!-- Sequential Naming Fields (Hidden when Use Frame Names is ON) -->
+      <div id="sequential-fields" class="sequential-fields">
+        <!-- Base Name -->
+        <div class="field">
+          <label class="field__label" for="input-baseName">Style Name</label>
           <input
-            class="field__input field__input--readonly"
+            class="field__input"
             type="text"
-            id="input-nextNumber"
-            value="001"
-            readonly
-            tabindex="-1"
+            id="input-baseName"
+            name="baseName"
+            value="Shot"
+            maxlength="100"
+            spellcheck="false"
           >
         </div>
 
-        <!-- Padding Dropdown -->
-        <div class="field field--half">
-          <label class="field__label" for="select-padding">Padding</label>
-          <select class="field__select" id="select-padding" name="padding">
-            <option value="2">2 digits</option>
-            <option value="3" selected>3 digits</option>
-            <option value="4">4 digits</option>
-          </select>
+        <!-- Next Number + Padding Row -->
+        <div class="field-row">
+          <!-- Next Number (read-only) -->
+          <div class="field field--half">
+            <label class="field__label" for="input-nextNumber">Next</label>
+            <input
+              class="field__input field__input--readonly"
+              type="text"
+              id="input-nextNumber"
+              value="001"
+              readonly
+              tabindex="-1"
+            >
+          </div>
+
+          <!-- Padding Dropdown -->
+          <div class="field field--half">
+            <label class="field__label" for="select-padding">Padding</label>
+            <select class="field__select" id="select-padding" name="padding">
+              <option value="2">2 digits</option>
+              <option value="3" selected>3 digits</option>
+              <option value="4">4 digits</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -100,6 +145,8 @@
     <div id="status-bar" class="status-bar" aria-live="polite">
       <span id="status-message" class="status-bar__message"></span>
     </div>
+
+    <div class="divider"></div>
 
     <!-- ─── Footer ─────────────────────────────────────────────── -->
     <footer class="footer">

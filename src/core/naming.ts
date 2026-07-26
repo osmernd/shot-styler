@@ -11,7 +11,7 @@
 /**
  * Formats a complete style name in the form `{folder}/{baseName} {paddedNumber}`.
  *
- * @param folder   - The folder portion (e.g. "Picture").
+ * @param folder   - The folder portion (e.g. "Picture" or deep path "Marketing/Social").
  * @param baseName - The base name (e.g. "Shot").
  * @param number   - The sequential number to format.
  * @param padding  - The number of digits to zero-pad to (2, 3, or 4).
@@ -28,10 +28,30 @@ export function formatStyleName(
   number: number,
   padding: number
 ): string {
+  const cleanFolder = folder.replace(/\/+$/, '').trim();
   // FR-NUM-05: zero-pad using padStart
   // FR-NUM-06: if number exceeds max for padding, natural number is used
   const paddedNumber = String(number).padStart(padding, '0');
-  return `${folder}/${baseName} ${paddedNumber}`;
+  return cleanFolder ? `${cleanFolder}/${baseName} ${paddedNumber}` : `${baseName} ${paddedNumber}`;
+}
+
+/**
+ * Formats a style name using the node's actual name (Phase 6).
+ * Handles name collisions by appending ` (2)`, ` (3)`, etc.
+ *
+ * @param folder         - The folder portion (e.g. "Marketing").
+ * @param frameName      - The node's name (e.g. "hero-banner").
+ * @param collisionCount - The 1-based occurrence count of this name (1 = no suffix, 2 = ` (2)`).
+ * @returns The formatted style name.
+ */
+export function formatFrameStyleName(
+  folder: string,
+  frameName: string,
+  collisionCount: number
+): string {
+  const cleanFolder = folder.replace(/\/+$/, '').trim();
+  const suffix = collisionCount > 1 ? ` (${collisionCount})` : '';
+  return cleanFolder ? `${cleanFolder}/${frameName}${suffix}` : `${frameName}${suffix}`;
 }
 
 /**

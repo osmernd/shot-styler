@@ -37,7 +37,7 @@ export async function loadSettings(): Promise<Settings> {
 /**
  * Saves settings to `figma.clientStorage`.
  *
- * - FR-SET-01: Persists folder, baseName, padding, duplicateDetection, autoApply.
+ * - FR-SET-01: Persists folder, baseName, padding, duplicateDetection, autoApply, useFrameNames, targetGroup.
  * - FR-ERR-03: Logs a warning if write fails, but does not interrupt the user.
  *
  * @param settings - The current settings to persist.

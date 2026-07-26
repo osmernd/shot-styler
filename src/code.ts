@@ -14,9 +14,10 @@ import { getNextNumber } from './core/counter';
 import { formatNumber } from './core/naming';
 import { loadSettings, saveSettings } from './core/storage';
 import { showResult } from './core/notifications';
+import { getExistingGroups } from './core/groups';
 
 // ─── Show UI ─────────────────────────────────────────────────────
-figma.showUI(__html__, { width: 320, height: 400 });
+figma.showUI(__html__, { width: 480, height: 700 });
 
 // ─── Selection change listener (FR-SEL-05, FR-SEL-06) ───────────
 function sendSelectionCount(): void {
@@ -44,20 +45,31 @@ async function initialize(): Promise<void> {
   // Send initial selection count
   sendSelectionCount();
 
-  // Send initial next number
-  const next = getNextNumber(currentSettings.folder, currentSettings.baseName);
+  // Send initial existing groups (FR-GRP-01, FR-GRP-02)
   figma.ui.postMessage({
-    type: 'nextNumber',
-    next,
-    formatted: formatNumber(next, currentSettings.padding),
+    type: 'existingGroups',
+    groups: getExistingGroups(),
   });
+
+  // Send initial next number (if in sequential mode)
+  if (!currentSettings.useFrameNames) {
+    const folderPath = currentSettings.targetGroup || currentSettings.folder;
+    const next = getNextNumber(folderPath, currentSettings.baseName);
+    figma.ui.postMessage({
+      type: 'nextNumber',
+      next,
+      formatted: formatNumber(next, currentSettings.padding),
+    });
+  }
 }
 
 initialize();
 
 // ─── Helper: send next number to UI ─────────────────────────────
 function sendNextNumber(): void {
-  const next = getNextNumber(currentSettings.folder, currentSettings.baseName);
+  if (currentSettings.useFrameNames) return;
+  const folderPath = currentSettings.targetGroup || currentSettings.folder;
+  const next = getNextNumber(folderPath, currentSettings.baseName);
   figma.ui.postMessage({
     type: 'nextNumber',
     next,
@@ -91,19 +103,39 @@ figma.ui.onmessage = async (msg: UIToPluginMessage) => {
       await saveSettings(currentSettings);
 
       // Recalculate next number if relevant fields changed
-      if (key === 'folder' || key === 'baseName' || key === 'padding') {
+      if (
+        key === 'folder' ||
+        key === 'baseName' ||
+        key === 'padding' ||
+        key === 'targetGroup' ||
+        key === 'useFrameNames'
+      ) {
         sendNextNumber();
       }
       break;
     }
 
     case 'requestNextNumber': {
-      const next = getNextNumber(msg.folder, msg.baseName);
+      const folderPath = currentSettings.targetGroup || msg.folder;
+      const next = getNextNumber(folderPath, msg.baseName);
       figma.ui.postMessage({
         type: 'nextNumber',
         next,
         formatted: formatNumber(next, currentSettings.padding),
       });
+      break;
+    }
+
+    case 'requestGroups': {
+      figma.ui.postMessage({
+        type: 'existingGroups',
+        groups: getExistingGroups(),
+      });
+      break;
+    }
+
+    case 'resizeWindow': {
+      figma.ui.resize(msg.width, msg.height);
       break;
     }
   }

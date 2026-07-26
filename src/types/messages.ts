@@ -1,5 +1,13 @@
 import { Settings } from './settings';
 
+/** Node structure representing a folder or leaf style in the group browser hierarchy (Phase 6). */
+export interface GroupNode {
+  name: string;
+  path: string;
+  children: GroupNode[];
+  styleCount: number;
+}
+
 // ─── Plugin Code → UI Messages ───────────────────────────────────
 // See agent.md §6.1
 
@@ -38,6 +46,11 @@ export interface ErrorMessage {
   message: string;
 }
 
+export interface ExistingGroupsMessage {
+  type: 'existingGroups';
+  groups: GroupNode[];
+}
+
 /** Union of all messages sent from the plugin sandbox to the UI. */
 export type PluginToUIMessage =
   | SelectionChangeMessage
@@ -45,7 +58,8 @@ export type PluginToUIMessage =
   | NextNumberMessage
   | ProgressMessage
   | CompleteMessage
-  | ErrorMessage;
+  | ErrorMessage
+  | ExistingGroupsMessage;
 
 // ─── UI → Plugin Code Messages ───────────────────────────────────
 // See agent.md §6.2
@@ -67,8 +81,20 @@ export interface RequestNextNumberMessage {
   baseName: string;
 }
 
+export interface RequestGroupsMessage {
+  type: 'requestGroups';
+}
+
+export interface ResizeWindowMessage {
+  type: 'resizeWindow';
+  width: number;
+  height: number;
+}
+
 /** Union of all messages sent from the UI to the plugin sandbox. */
 export type UIToPluginMessage =
   | CreateStylesMessage
   | UpdateSettingsMessage
-  | RequestNextNumberMessage;
+  | RequestNextNumberMessage
+  | RequestGroupsMessage
+  | ResizeWindowMessage;
