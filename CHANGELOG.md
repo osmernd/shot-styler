@@ -42,3 +42,13 @@ All notable changes to this project will be documented in this file.
 - Extracted `src/core/notifications.ts` — centralized wrapper for `figma.notify()` with detailed result formatting (FR-NOT-01–05).
 - Refactored `pipeline.ts` — wrapped node processing in `try/catch` to gracefully skip failing nodes without crashing the batch run (FR-ERR-01–04).
 - Added dark theme support (NFR-ACC-04) — added `[data-theme="dark"]` CSS variables and overrides in `ui.css`, and system preference detection via `window.matchMedia` in `ui.ts`.
+
+#### Phase 6 — Enhancements (Complete)
+- Added frame name preservation mode (`useFrameNames` in `settings.ts`) with automatic collision handling that suffixes duplicate names (` (2)`, ` (3)`, etc.) against existing local Paint Styles and within the current run (FR-FRN-01–07).
+- Created `src/core/groups.ts` — scans local Paint Styles, parses `/`-separated names, and builds an alphabetically sorted folder tree hierarchy (FR-GRP-01, 09).
+- Built interactive target group browser in `src/ui.html` and `src/ui.ts` — displays expandable folders (📁) with style counts, selection highlights, empty states, and breadcrumbs navigation (FR-GRP-02–05, 08).
+- Added "+ New folder…" inline creation with multi-segment `/` support for deep folder nesting and real-time breadcrumb previews (FR-GRP-06, 07, FR-NEST-01–03).
+- Added deep nesting warning when path depth reaches 5+ levels (FR-NEST-04) and updated counter regex to support deep folder paths (FR-NEST-05).
+- Overhauled UI to the "Awesomic" design system — DM Sans typography from Google Fonts, achromatic zinc-gray surfaces, vivid ember orange (`#ff5a00`) accents, dark-filled primary button, and hairline 1px borders instead of drop shadows (NFR-UXP-01–05).
+- Added dynamic window resizing via `figma.ui.resize` (480×700px default, automatically shrinking to 550px when "Use frame names" is toggled ON) (PRD §6).
+- Added reduced motion support (`prefers-reduced-motion`) and inverted dark mode tokens (NFR-UXP-06, NFR-ACC-04).

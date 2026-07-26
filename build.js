@@ -1,6 +1,5 @@
-const esbuild = require('esbuild');
-const fs = require('fs');
-const path = require('path');
+import esbuild from 'esbuild';
+import fs from 'fs';
 
 const isWatch = process.argv.includes('--watch');
 
@@ -66,9 +65,13 @@ async function build() {
     assembleUI();
 
     // Watch source files for HTML/CSS changes
-    const chokidar = (() => {
-      try { return require('chokidar'); } catch { return null; }
-    })();
+    let chokidar = null;
+    try {
+      const chokidarMod = await import('chokidar');
+      chokidar = chokidarMod.default || chokidarMod;
+    } catch {
+      chokidar = null;
+    }
 
     if (chokidar) {
       chokidar.watch(['src/ui.html', 'src/ui.css']).on('change', () => {

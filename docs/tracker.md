@@ -18,8 +18,8 @@
 | Phase 3 — UI Layer | ✅ Complete | 9/9 | [Jump ↓](#phase-3--ui-layer) |
 | Phase 4 — Persistence & Polish | ✅ Complete | 8/8 | [Jump ↓](#phase-4--persistence--polish) |
 | Phase 5 — Testing & Release | 🔲 Not Started | 0/8 | [Jump ↓](#phase-5--testing--release) |
-| Phase 6 — Enhancements | 🔲 Not Started | 0/24 | [Jump ↓](#phase-6--enhancements) |
-| **Total** | | **35/67** | |
+| Phase 6 — Enhancements | ✅ Complete | 24/24 | [Jump ↓](#phase-6--enhancements) |
+| **Total** | | **59/67** | |
 
 ---
 
@@ -196,61 +196,61 @@
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 6.1.1 | Add `useFrameNames` to Settings interface | `[ ]` | FR-FRN-07 | New boolean field, default `false` |
-| 6.1.2 | Build toggle switch UI component | `[ ]` | FR-FRN-01, NFR-UXP-08 | `role="switch"`, `aria-checked`, bounce animation |
-| 6.1.3 | Implement field visibility toggle | `[ ]` | FR-FRN-04 | Hide Style Name, Next, Padding when ON |
-| 6.1.4 | Modify pipeline for frame name mode | `[ ]` | FR-FRN-02, FR-FRN-03 | Use `node.name` as style name with folder prefix |
-| 6.1.5 | Implement name collision detection | `[ ]` | FR-FRN-05, FR-FRN-06 | Suffix ` (2)`, ` (3)` for duplicates |
-| 6.1.6 | Add contextual helper text | `[ ]` | NFR-UXP-07 | Below toggle when ON |
+| 6.1.1 | Add `useFrameNames` to Settings interface | `[x]` | FR-FRN-07 | New boolean field, default `false` |
+| 6.1.2 | Build toggle switch UI component | `[x]` | FR-FRN-01, NFR-UXP-08 | `role="switch"`, `aria-checked`, bounce animation |
+| 6.1.3 | Implement field visibility toggle | `[x]` | FR-FRN-04 | Hide Style Name, Next, Padding when ON |
+| 6.1.4 | Modify pipeline for frame name mode | `[x]` | FR-FRN-02, FR-FRN-03 | Use `node.name` as style name with folder prefix |
+| 6.1.5 | Implement name collision detection | `[x]` | FR-FRN-05, FR-FRN-06 | Suffix ` (2)`, ` (3)` for duplicates |
+| 6.1.6 | Add contextual helper text | `[x]` | NFR-UXP-07 | Below toggle when ON |
 
 ### 6.2 Group Browser
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 6.2.1 | Create `src/core/groups.ts` | `[ ]` | FR-GRP-01 | Parse existing styles into group tree |
-| 6.2.2 | Add `ExistingGroupsMessage` to messages | `[ ]` | — | Plugin→UI message with tree data |
-| 6.2.3 | Add `RequestGroupsMessage` to messages | `[ ]` | — | UI→Plugin message for refresh |
-| 6.2.4 | Build tree UI component (HTML/CSS) | `[ ]` | FR-GRP-02, FR-GRP-03 | 📁/🖼️ icons, expand/collapse |
-| 6.2.5 | Implement group selection | `[ ]` | FR-GRP-04 | Click to select, update breadcrumb |
-| 6.2.6 | Implement breadcrumb display | `[ ]` | FR-GRP-05 | Click segment to navigate up |
-| 6.2.7 | Add "+ New folder…" action | `[ ]` | FR-GRP-06, FR-GRP-07 | Inline input, `/` for deep nesting |
-| 6.2.8 | Implement empty state | `[ ]` | FR-GRP-08 | Friendly message + action |
-| 6.2.9 | Auto-refresh after creation | `[ ]` | FR-GRP-09 | Rebuild tree post-pipeline |
-| 6.2.10 | Persist `targetGroup` | `[ ]` | FR-GRP-10 | Save to clientStorage |
+| 6.2.1 | Create `src/core/groups.ts` | `[x]` | FR-GRP-01 | Parse existing styles into group tree |
+| 6.2.2 | Add `ExistingGroupsMessage` to messages | `[x]` | — | Plugin→UI message with tree data |
+| 6.2.3 | Add `RequestGroupsMessage` to messages | `[x]` | — | UI→Plugin message for refresh |
+| 6.2.4 | Build tree UI component (HTML/CSS) | `[x]` | FR-GRP-02, FR-GRP-03 | 📁/🖼️ icons, expand/collapse |
+| 6.2.5 | Implement group selection | `[x]` | FR-GRP-04 | Click to select, update breadcrumb |
+| 6.2.6 | Implement breadcrumb display | `[x]` | FR-GRP-05 | Click segment to navigate up |
+| 6.2.7 | Add "+ New folder…" action | `[x]` | FR-GRP-06, FR-GRP-07 | Inline input, `/` for deep nesting |
+| 6.2.8 | Implement empty state | `[x]` | FR-GRP-08 | Friendly message + action |
+| 6.2.9 | Auto-refresh after creation | `[x]` | FR-GRP-09 | Rebuild tree post-pipeline |
+| 6.2.10 | Persist `targetGroup` | `[x]` | FR-GRP-10 | Save to clientStorage |
 
 ### 6.3 Deep Nesting
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 6.3.1 | Allow `/` in folder input | `[ ]` | FR-NEST-01 | Remove previous restriction |
-| 6.3.2 | Add breadcrumb preview below input | `[ ]` | FR-NEST-03 | Real-time as user types |
-| 6.3.3 | Add depth warning at 5+ levels | `[ ]` | FR-NEST-04 | Non-blocking helper text |
-| 6.3.4 | Update counter regex for deep paths | `[ ]` | FR-NEST-05 | Multi-segment folder matching |
+| 6.3.1 | Allow `/` in folder input | `[x]` | FR-NEST-01 | Remove previous restriction |
+| 6.3.2 | Add breadcrumb preview below input | `[x]` | FR-NEST-03 | Real-time as user types |
+| 6.3.3 | Add depth warning at 5+ levels | `[x]` | FR-NEST-04 | Non-blocking helper text |
+| 6.3.4 | Update counter regex for deep paths | `[x]` | FR-NEST-05 | Multi-segment folder matching |
 
 ### 6.4 UX Polish & Design System
 
 | # | Task | Status | SRS Ref | Notes |
 |---|---|---|---|---|
-| 6.4.1 | Replace color palette with zinc-gray + ember | `[ ]` | NFR-UXP-01 | See Design.md §2 |
-| 6.4.2 | Load DM Sans from Google Fonts | `[ ]` | NFR-UXP-02 | `@import` in ui.html |
-| 6.4.3 | Replace shadows with hairline borders | `[ ]` | NFR-UXP-03 | 1px solid `--color-cloud` |
-| 6.4.4 | Update all border-radius values | `[ ]` | NFR-UXP-04 | 12px panels, 8px inputs, 10000px pills |
-| 6.4.5 | Add micro-animations | `[ ]` | NFR-UXP-05 | Toggle bounce, expand slide, status slide-in |
-| 6.4.6 | Add `prefers-reduced-motion` support | `[ ]` | NFR-UXP-06 | 0ms duration for all transitions |
-| 6.4.7 | Overhaul dark mode with new token set | `[ ]` | NFR-UXP-01 | Inverted surfaces, see Design.md §12 |
-| 6.4.8 | Redesign primary button (dark filled) | `[ ]` | Design.md §5.9 | `--color-obsidian` bg, hairline border |
+| 6.4.1 | Replace color palette with zinc-gray + ember | `[x]` | NFR-UXP-01 | See Design.md §2 |
+| 6.4.2 | Load DM Sans from Google Fonts | `[x]` | NFR-UXP-02 | `@import` in ui.html |
+| 6.4.3 | Replace shadows with hairline borders | `[x]` | NFR-UXP-03 | 1px solid `--color-cloud` |
+| 6.4.4 | Update all border-radius values | `[x]` | NFR-UXP-04 | 12px panels, 8px inputs, 10000px pills |
+| 6.4.5 | Add micro-animations | `[x]` | NFR-UXP-05 | Toggle bounce, expand slide, status slide-in |
+| 6.4.6 | Add `prefers-reduced-motion` support | `[x]` | NFR-UXP-06 | 0ms duration for all transitions |
+| 6.4.7 | Overhaul dark mode with new token set | `[x]` | NFR-UXP-01 | Inverted surfaces, see Design.md §12 |
+| 6.4.8 | Redesign primary button (dark filled) | `[x]` | Design.md §5.9 | `--color-obsidian` bg, hairline border |
 
 **Phase 6 Exit Criteria:**
-- [ ] Frame name toggle creates styles with node names (AC-13, AC-14)
-- [ ] Name collisions produce correct suffixes (AC-14)
-- [ ] Toggle state persists across sessions (AC-15)
-- [ ] Group browser displays existing groups as tree (AC-17)
-- [ ] Group selection updates breadcrumb and folder path (AC-18)
-- [ ] New folder creation works with deep nesting (AC-19)
-- [ ] Empty state displays when no groups exist (AC-20)
-- [ ] Slash-separated folders produce nested styles (AC-22)
-- [ ] Design system uses zinc-gray + ember palette (AC-25)
-- [ ] Micro-animations are smooth and respect reduced motion (AC-26, AC-27)
+- [x] Frame name toggle creates styles with node names (AC-13, AC-14)
+- [x] Name collisions produce correct suffixes (AC-14)
+- [x] Toggle state persists across sessions (AC-15)
+- [x] Group browser displays existing groups as tree (AC-17)
+- [x] Group selection updates breadcrumb and folder path (AC-18)
+- [x] New folder creation works with deep nesting (AC-19)
+- [x] Empty state displays when no groups exist (AC-20)
+- [x] Slash-separated folders produce nested styles (AC-22)
+- [x] Design system uses zinc-gray + ember palette (AC-25)
+- [x] Micro-animations are smooth and respect reduced motion (AC-26, AC-27)
 
 ---
 
@@ -291,3 +291,4 @@
 | 2026-07-26 | — | Phase 6 planned: frame name preservation, group browser, deep nesting, UX polish |
 | 2026-07-26 | — | Created Design.md: Awesomic-inspired visual specification for plugin UI |
 | 2026-07-26 | — | Updated PRD, SRS, agent.md, implementation_roadmap.md with Phase 6 requirements |
+| 2026-07-26 | — | Phase 6 completed: frame name preservation, group browser, deep nesting, Awesomic UI overhaul |
