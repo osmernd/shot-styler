@@ -1,10 +1,10 @@
-﻿# Dependencies
+# Dependencies
 
 ## Shot Styles — Figma Plugin
 
-**Version:** 1.0 MVP
-**Updated:** 2026-07-20
-**Derived From:** [PRD.md](file:///c:/Users/usman/shot-styler/docs/PRD.md) · [SRS.md](file:///c:/Users/usman/shot-styler/docs/srs.md) · [implementation_roadmap.md](file:///c:/Users/usman/shot-styler/docs/implementation_roadmap.md)
+**Version:** 2.0 (Phase 6)
+**Updated:** 2026-07-26
+**Derived From:** [PRD.md](file:///c:/Users/usman/shot-styler/docs/PRD.md) · [SRS.md](file:///c:/Users/usman/shot-styler/docs/srs.md) · [implementation_roadmap.md](file:///c:/Users/usman/shot-styler/docs/implementation_roadmap.md) · [Design.md](file:///c:/Users/usman/shot-styler/docs/Design.md)
 
 ---
 
@@ -50,7 +50,7 @@ The plugin requires no minimum OS version beyond what Figma itself supports. It 
 | API Surface | Used For | Files |
 |---|---|---|
 | `figma.currentPage.selection` | Reading the current node selection | `src/core/selection.ts` |
-| `figma.getLocalPaintStyles()` | Scanning existing styles for counter detection | `src/core/counter.ts` |
+| `figma.getLocalPaintStyles()` | Scanning existing styles for counter detection and group tree | `src/core/counter.ts`, `src/core/groups.ts` |
 | `figma.createPaintStyle()` | Creating new Paint Styles | `src/core/styleCreator.ts` |
 | `figma.clientStorage.getAsync()` | Loading persisted user settings | `src/core/storage.ts` |
 | `figma.clientStorage.setAsync()` | Saving user settings | `src/core/storage.ts` |
@@ -58,10 +58,13 @@ The plugin requires no minimum OS version beyond what Figma itself supports. It 
 | `figma.showUI()` | Rendering the plugin iframe | `src/code.ts` |
 | `figma.ui.onmessage` | Receiving messages from the UI | `src/code.ts` |
 | `figma.ui.postMessage()` | Sending messages to the UI | `src/code.ts` |
+| `figma.ui.resize()` | Dynamically adjusting plugin window height | `src/code.ts` |
 | `figma.closePlugin()` | Closing the plugin programmatically | `src/code.ts` |
 | `node.fills` | Reading image fill data from nodes | `src/core/validation.ts` |
+| `node.name` | Reading node name for frame name preservation | `src/core/pipeline.ts` |
 | `node.fillStyleId` | Applying the created Paint Style to a node | `src/core/styleCreator.ts` |
 | `style.paints` | Assigning image paint data to a new style | `src/core/styleCreator.ts` |
+| `style.name` | Reading style names for group tree parsing | `src/core/groups.ts` |
 | `ImagePaint.imageHash` | Identifying unique images for duplicate detection | `src/core/duplicates.ts` |
 
 ---
@@ -204,14 +207,15 @@ esbuild.build({
 src/code.ts (entry)
 ├── src/types/messages.ts
 ├── src/types/settings.ts
+├── src/core/groups.ts              # Phase 6: group tree parser
 └── src/core/pipeline.ts
     ├── src/core/selection.ts
     ├── src/core/validation.ts
-    ├── src/core/counter.ts
-    │   └── src/core/naming.ts
+    ├── src/core/counter.ts          # Updated: deep-nesting aware regex
+    │   └── src/core/naming.ts       # Updated: frame name + sequential modes
     ├── src/core/styleCreator.ts
     ├── src/core/duplicates.ts
-    ├── src/core/storage.ts
+    ├── src/core/storage.ts          # Updated: new settings fields
     └── src/core/notifications.ts
 
 src/ui.ts (entry)
@@ -219,6 +223,24 @@ src/ui.ts (entry)
 ```
 
 All internal modules are isolated by concern and have no circular dependencies.
+
+### Phase 6 Additions
+
+| Module | Purpose | Dependencies |
+|---|---|---|
+| `src/core/groups.ts` | Parse existing Paint Style names into a hierarchical group tree | `figma.getLocalPaintStyles()` |
+
+---
+
+## UI Runtime Dependencies
+
+> The plugin UI has one external font dependency loaded via CDN.
+
+| Dependency | Source | Type | Purpose |
+|---|---|---|---|
+| **DM Sans** | Google Fonts CDN | Font | Primary font family for all UI text (substitute for Cosmica). Loaded via `@import` in the HTML `<head>`. |
+
+Fallback font stack ensures the UI remains functional if the CDN is unavailable: `'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`.
 
 ---
 
@@ -250,6 +272,7 @@ The following tools and frameworks are **intentionally excluded**:
 ## Security Notes
 
 - **No runtime npm dependencies** means zero supply-chain attack surface at runtime.
-- The plugin has **no network access** — all data is confined to the local Figma file and `clientStorage`.
+- The plugin has **no network access** beyond loading the DM Sans font from Google Fonts CDN in the UI iframe. All data is confined to the local Figma file and `clientStorage`.
 - No user credentials, API keys, or sensitive data are handled.
-- `clientStorage` holds only primitive settings (folder name, base name, padding, flags) — well under the 1 KB budget.
+- `clientStorage` holds only primitive settings (folder name, base name, padding, flags, useFrameNames, targetGroup) — well under the 1 KB budget.
+- The Google Fonts CDN load is a read-only font fetch with no data sent to the server.

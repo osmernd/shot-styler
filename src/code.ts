@@ -4,7 +4,7 @@
  * Initializes the Figma plugin UI, handles messages from the UI iframe,
  * and wires up selection change listeners.
  *
- * Phase 4 refactor: uses extracted storage, notifications modules.
+ * Uses extracted storage, counter, naming and notifications modules.
  */
 
 import { UIToPluginMessage } from './types/messages';

@@ -10,11 +10,11 @@
 
 ## Overview
 
-The MVP is divided into **5 phases**, ordered by dependency. Each phase builds on the previous and produces a testable increment. Estimated total effort: **3–4 days** for a single developer.
+The MVP is divided into **5 phases** plus **Phase 6** (enhancements), ordered by dependency. Each phase builds on the previous and produces a testable increment. Estimated total effort: **5–6 days** for a single developer.
 
 ```mermaid
 gantt
-    title Shot Styles — MVP Implementation
+    title Shot Styles — Implementation Roadmap
     dateFormat  YYYY-MM-DD
     axisFormat  %b %d
 
@@ -44,6 +44,12 @@ gantt
     Manual testing & edge cases       :p5a, after p4d, 0.5d
     Performance validation            :p5b, after p5a, 0.25d
     Packaging & submission            :p5c, after p5b, 0.25d
+
+    section Phase 6 — Enhancements
+    Frame name preservation           :p6a, after p5c, 0.5d
+    Group browser                     :p6b, after p6a, 1d
+    Deep nesting                      :p6c, after p6b, 0.5d
+    UX polish & design system         :p6d, after p6c, 1d
 ```
 
 ---
@@ -136,7 +142,7 @@ gantt
 
 ### 2.5 Pipeline Orchestrator
 
-Chains all modules into the sequential pipeline described in [agent.md §3](file:///c:/Users/usman/inage-styler/docs/agent.md).
+Chains all modules into the sequential pipeline described in [agent.md §3](file:///c:/Users/usman/shot-styler/docs/agent.md).
 
 **Files:**
 - `src/core/pipeline.ts` — `runPipeline(settings: Settings): PipelineResult`
@@ -151,7 +157,7 @@ Chains all modules into the sequential pipeline described in [agent.md §3](file
 
 ## Phase 3 — UI Layer
 
-**Goal:** Functional plugin window matching the [SRS §5.1 UI Layout](file:///c:/Users/usman/inage-styler/docs/srs.md).
+**Goal:** Functional plugin window matching the [SRS §5.1 UI Layout](file:///c:/Users/usman/shot-styler/docs/srs.md).
 
 ### 3.1 HTML/CSS Layout
 
@@ -183,7 +189,7 @@ Chains all modules into the sequential pipeline described in [agent.md §3](file
 
 ### 3.3 postMessage Protocol
 
-Implement the full message contract from [agent.md §6](file:///c:/Users/usman/inage-styler/docs/agent.md):
+Implement the full message contract from [agent.md §6](file:///c:/Users/usman/shot-styler/docs/agent.md):
 
 | Direction | Messages |
 |---|---|
@@ -298,10 +304,109 @@ Implement the full message contract from [agent.md §6](file:///c:/Users/usman/i
 
 ---
 
+## Phase 6 — Enhanced Naming, Group Browser, Deep Nesting & UX Polish
+
+**Goal:** Evolve the plugin from a utility tool into a friendly, intuitive companion with frame name preservation, visual group browsing, deep nesting, and a warm monochrome design system.
+
+**Design Reference:** [Design.md](file:///c:/Users/usman/shot-styler/docs/Design.md)
+
+### 6.1 Frame Name Preservation
+
+| Task | Details | SRS Ref |
+|---|---|---|
+| Add `useFrameNames` to Settings | New boolean field, default `false` | FR-FRN-07 |
+| Build toggle switch component | `role="switch"`, `aria-checked`, bounce animation | FR-FRN-01, NFR-UXP-08 |
+| Implement conditional field visibility | Hide Style Name, Next, Padding when toggle ON | FR-FRN-04 |
+| Modify pipeline for frame name mode | Use `node.name` as style name | FR-FRN-02, FR-FRN-03 |
+| Implement name collision detection | Suffix ` (2)`, ` (3)` for duplicates | FR-FRN-05, FR-FRN-06 |
+| Add helper text below toggle | Contextual guidance when ON | NFR-UXP-07 |
+
+**Files:**
+- `src/types/settings.ts` — add `useFrameNames` field
+- `src/types/messages.ts` — update message payloads
+- `src/core/pipeline.ts` — frame name mode branch with collision tracking
+- `src/core/naming.ts` — add `formatFrameStyleName()` function
+- `src/ui.html` — toggle switch HTML
+- `src/ui.ts` — toggle event handler, field visibility logic
+- `src/ui.css` — toggle switch styles
+
+### 6.2 Group Browser
+
+| Task | Details | SRS Ref |
+|---|---|---|
+| Create `src/core/groups.ts` | Parse existing styles into group tree | FR-GRP-01 |
+| Build tree UI component | 📁/🖼️ icons, expand/collapse, selection | FR-GRP-02, FR-GRP-03, FR-GRP-04 |
+| Implement breadcrumb display | Show selected path, click to navigate up | FR-GRP-05 |
+| Add "+ New folder…" action | Inline text input with `/` support | FR-GRP-06, FR-GRP-07 |
+| Implement empty state | Friendly message when no groups exist | FR-GRP-08 |
+| Auto-refresh after creation | Rebuild tree when pipeline completes | FR-GRP-09 |
+| Persist selected group | Save `targetGroup` to clientStorage | FR-GRP-10 |
+| Add `requestGroups` message | UI→Plugin message for manual refresh | — |
+| Add `existingGroups` message | Plugin→UI message with tree data | — |
+
+**Files:**
+- `src/core/groups.ts` — **[NEW]** `getExistingGroups(): GroupNode[]`, `GroupNode` interface
+- `src/types/messages.ts` — add `ExistingGroupsMessage`, `RequestGroupsMessage`
+- `src/code.ts` — handle `requestGroups`, send groups on init and post-creation
+- `src/ui.html` — group browser panel, breadcrumb, new folder input
+- `src/ui.ts` — tree rendering, expand/collapse, selection, new folder flow
+- `src/ui.css` — group browser styles, tree indentation, icons, selected state
+
+### 6.3 Deep Nesting
+
+| Task | Details | SRS Ref |
+|---|---|---|
+| Allow `/` in folder input | Remove previous restriction on `/` | FR-NEST-01 |
+| Add breadcrumb preview | Real-time preview below folder input | FR-NEST-03 |
+| Add depth warning | Non-blocking helper text at 5+ levels | FR-NEST-04 |
+| Update counter regex | Handle multi-segment folder paths | FR-NEST-05 |
+| Support `/` in "New folder" | Group browser inline input | FR-NEST-06 |
+
+**Files:**
+- `src/core/counter.ts` — update regex for deep nested paths
+- `src/core/naming.ts` — support multi-segment folders
+- `src/ui.html` — breadcrumb preview element, helper text
+- `src/ui.ts` — parse `/` in folder input, render breadcrumb preview
+- `src/ui.css` — breadcrumb preview styles, nesting warning
+
+### 6.4 UX Polish & Design System Overhaul
+
+| Task | Details | SRS Ref |
+|---|---|---|
+| Replace color palette | Zinc-gray monochrome + ember (#ff5a00) accent | NFR-UXP-01 |
+| Load DM Sans font | Google Fonts `@import` in UI HTML | NFR-UXP-02 |
+| Hairline borders only | Replace all shadows with 1px borders | NFR-UXP-03 |
+| Update border-radius | 12px panels, 8px inputs/buttons, 10000px pills | NFR-UXP-04 |
+| Add micro-animations | Toggle bounce, expand slide, status slide-in, button hover | NFR-UXP-05 |
+| Add reduced-motion support | `@media (prefers-reduced-motion: reduce)` | NFR-UXP-06 |
+| Add contextual helper text | Below toggle and folder input | NFR-UXP-07 |
+| Dark mode overhaul | Invert surfaces, keep ember accent | NFR-UXP-01 |
+| Primary button redesign | Dark filled (#09090b) with hairline border | Design.md §5.9 |
+| Checkbox redesign | Ember fill when checked, bounce animation | Design.md §5.8 |
+
+**Files:**
+- `src/ui.css` — complete overhaul with new design tokens (see [Design.md §15](file:///c:/Users/usman/shot-styler/docs/Design.md))
+- `src/ui.html` — add DM Sans font link, update structure for helper text
+- `src/ui.ts` — animation triggers, reduced motion detection
+
+**Exit Criteria:**
+- Toggling "Use frame names" ON creates styles with actual frame/node names.
+- Name collisions produce correct ` (2)`, ` (3)` suffixes.
+- Group browser displays existing style groups as a tree with folder/image icons.
+- Selecting a group updates the breadcrumb and uses it as the folder path.
+- "+ New folder…" creates new groups inline, including deep-nested paths via `/`.
+- Typing `A/B/C/D` in folder input produces correctly nested styles.
+- All UI elements use the zinc-gray + ember design system with micro-animations.
+- Dark mode correctly inverts all surfaces while preserving the ember accent.
+- `prefers-reduced-motion: reduce` disables all animations.
+- All 28 acceptance criteria (AC-01 through AC-28) pass.
+
+---
+
 ## Architecture Overview
 
 ```
-inage-styler/
+shot-styler/
 ├── manifest.json
 ├── package.json
 ├── tsconfig.json
@@ -309,20 +414,21 @@ inage-styler/
 │   ├── code.ts                  # Plugin sandbox entry
 │   ├── ui.html                  # UI iframe
 │   ├── ui.ts                    # UI script
-│   ├── ui.css                   # Styles
+│   ├── ui.css                   # Styles (zinc-gray + ember design system)
 │   ├── types/
 │   │   ├── messages.ts          # Message interfaces
 │   │   └── settings.ts          # Settings interface
 │   └── core/
-│       ├── pipeline.ts          # Orchestrator
+│       ├── pipeline.ts          # Orchestrator (sequential + frame-name modes)
 │       ├── selection.ts         # Node filtering
 │       ├── validation.ts        # Image fill checks
-│       ├── counter.ts           # Next number detection
-│       ├── naming.ts            # Name formatting
+│       ├── counter.ts           # Next number detection (deep-nesting aware)
+│       ├── naming.ts            # Name formatting (sequential + frame-name)
 │       ├── styleCreator.ts      # PaintStyle creation
 │       ├── duplicates.ts        # Hash-based dedup
 │       ├── storage.ts           # clientStorage wrapper
-│       └── notifications.ts     # figma.notify helper
+│       ├── notifications.ts     # figma.notify helper
+│       └── groups.ts            # Group tree parser (Phase 6)
 └── dist/                        # Build output
     ├── code.js
     └── ui.html
@@ -339,3 +445,6 @@ inage-styler/
 | R3 | `clientStorage` quota exceeded | Low | Low | Store only primitive settings (< 1 KB total) |
 | R4 | Image hash collisions cause false duplicate matches | Low | Very Low | Figma's `imageHash` is content-addressed; collisions are negligible |
 | R5 | Group recursion depth causes stack overflow | Medium | Low | Iterative traversal with explicit stack instead of recursion |
+| R6 | Name collisions in frame-name mode miss edge cases | Medium | Low | Check both existing styles AND current-run tracker; comprehensive collision suffix logic |
+| R7 | Group tree performance on files with 1000+ styles | Low | Medium | Parse styles once on init, cache tree, re-parse only after creation |
+| R8 | DM Sans font fails to load from Google Fonts CDN | Low | Low | Fallback font stack includes system-ui and native sans-serif fonts |

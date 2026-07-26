@@ -212,6 +212,50 @@ Shot Styles is a standalone Figma plugin with no external dependencies. It runs 
 
 ---
 
+### 3.10 Frame Name Preservation (Phase 6)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| **FR-FRN-01** | The plugin SHALL provide a toggleable "Use frame names" option in the UI. | Must |
+| **FR-FRN-02** | When enabled, the plugin SHALL use the selected node's `name` property as the style name instead of the `{baseName} {paddedNumber}` format. | Must |
+| **FR-FRN-03** | When enabled, the folder prefix SHALL still be applied. The resulting name format SHALL be `{folder}/{nodeName}`. | Must |
+| **FR-FRN-04** | When enabled, the UI SHALL hide the "Style Name", "Next Number", and "Padding" fields since they are not applicable. | Must |
+| **FR-FRN-05** | If two or more nodes share the same name within a single run, the plugin SHALL append a collision suffix: ` (2)`, ` (3)`, etc. The first occurrence receives no suffix. | Must |
+| **FR-FRN-06** | Collision detection SHALL also check against existing local Paint Styles with the same `{folder}/{nodeName}` path. | Must |
+| **FR-FRN-07** | The plugin SHALL persist the "Use frame names" toggle state across sessions. | Must |
+
+---
+
+### 3.11 Group Browser (Phase 6)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| **FR-GRP-01** | On plugin launch, the plugin SHALL scan `figma.getLocalPaintStyles()` and parse the `/`-separated names into a hierarchical group tree. | Must |
+| **FR-GRP-02** | The UI SHALL display the group tree in a scrollable panel with folder icons (📁) for groups and image icons (🖼️) for leaf styles. | Must |
+| **FR-GRP-03** | Groups with children SHALL display expand/collapse chevrons. Clicking the chevron SHALL toggle the visibility of child groups. | Must |
+| **FR-GRP-04** | Clicking a group item SHALL select it as the target folder path for new styles, updating the breadcrumb display. | Must |
+| **FR-GRP-05** | The UI SHALL display a breadcrumb of the currently selected group path below the group browser panel. Clicking a breadcrumb segment SHALL navigate up to that level. | Should |
+| **FR-GRP-06** | The group browser SHALL include a "+ New folder…" action that, when clicked, presents an inline text input for creating a new folder. | Must |
+| **FR-GRP-07** | The inline "New folder" input SHALL accept `/` characters to create deep-nested paths in a single action. | Must |
+| **FR-GRP-08** | When no existing groups exist, the group browser SHALL display a friendly empty state message: "No style groups yet — create styles to see your groups here". | Must |
+| **FR-GRP-09** | The group tree SHALL refresh automatically after style creation completes. | Should |
+| **FR-GRP-10** | The plugin SHALL persist the last selected target group path across sessions. | Should |
+
+---
+
+### 3.12 Deep Nesting (Phase 6)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| **FR-NEST-01** | The folder input field SHALL accept `/` characters to define multi-level folder paths (e.g., `Marketing/Social/Instagram/Stories`). | Must |
+| **FR-NEST-02** | The plugin SHALL support arbitrarily deep nesting — no hard limit on the number of `/`-separated segments. | Must |
+| **FR-NEST-03** | When the folder path contains `/`, the UI SHALL display a breadcrumb preview of the parsed path below the input. | Should |
+| **FR-NEST-04** | When the nesting depth exceeds 5 levels, the UI SHALL display a non-blocking visual warning (helper text) advising caution. | Should |
+| **FR-NEST-05** | The counter detection module SHALL correctly handle deep-nested folder paths when scanning for existing style numbers. | Must |
+| **FR-NEST-06** | Both the folder input and the group browser "New folder" action SHALL support `/` for creating nested paths. | Must |
+
+---
+
 ## 4. Non-Functional Requirements
 
 ### 4.1 Performance
@@ -245,7 +289,7 @@ Shot Styles is a standalone Figma plugin with no external dependencies. It runs 
 
 | ID | Requirement |
 |---|---|
-| **NFR-ACC-01** | The UI SHALL be fully navigable via keyboard (Tab, Enter, Escape). |
+| **NFR-ACC-01** | The UI SHALL be fully navigable via keyboard (Tab, Enter, Escape, Arrow keys). |
 | **NFR-ACC-02** | All form inputs SHALL have associated labels. |
 | **NFR-ACC-03** | Color contrast ratios SHALL meet WCAG 2.1 AA (minimum 4.5:1 for text). |
 | **NFR-ACC-04** | The UI SHALL support both light and dark themes. |
@@ -254,7 +298,7 @@ Shot Styles is a standalone Figma plugin with no external dependencies. It runs 
 
 | ID | Requirement |
 |---|---|
-| **NFR-SEC-01** | The plugin SHALL NOT make any network requests. |
+| **NFR-SEC-01** | The plugin SHALL NOT make any network requests (except loading DM Sans from Google Fonts CDN in the UI iframe). |
 | **NFR-SEC-02** | The plugin SHALL NOT access the user's file system. |
 | **NFR-SEC-03** | The plugin SHALL NOT read or modify nodes outside the current user selection. |
 
@@ -265,6 +309,20 @@ Shot Styles is a standalone Figma plugin with no external dependencies. It runs 
 | **NFR-MNT-01** | The codebase SHALL be written in TypeScript with strict type checking enabled. |
 | **NFR-MNT-02** | Plugin sandbox logic and UI logic SHALL be separated into distinct modules. |
 | **NFR-MNT-03** | All message types exchanged between sandbox and UI SHALL be defined as TypeScript interfaces. |
+
+### 4.7 UX Polish (Phase 6)
+
+| ID | Requirement |
+|---|---|
+| **NFR-UXP-01** | The UI SHALL use the Awesomic-inspired zinc-gray monochrome palette with ember orange (`#ff5a00`) as the sole chromatic accent. |
+| **NFR-UXP-02** | The UI SHALL use DM Sans (Google Fonts) as the single font family across all typographic roles. |
+| **NFR-UXP-03** | All content surfaces SHALL use 1px hairline borders (`#ececee` in light mode) for elevation — no `box-shadow` on cards or panels. |
+| **NFR-UXP-04** | All visible containers SHALL use generous border-radius: 12px for panels, 8px for inputs/buttons, 10000px for pill shapes. |
+| **NFR-UXP-05** | Interactive elements SHALL have micro-animations: toggle bounce, expand/collapse slide, button hover brightness, status bar slide-in. |
+| **NFR-UXP-06** | All animations SHALL respect `@media (prefers-reduced-motion: reduce)` by reducing durations to 0ms. |
+| **NFR-UXP-07** | Contextual helper text SHALL appear below the "Use frame names" toggle and the folder input to guide users. |
+| **NFR-UXP-08** | The toggle control SHALL use `role="switch"` and `aria-checked` for accessibility. |
+| **NFR-UXP-09** | The group browser SHALL be keyboard-navigable using Arrow keys (up/down to move, right to expand, left to collapse, Enter to select). |
 
 ---
 
@@ -278,21 +336,37 @@ The plugin window SHALL contain the following elements in top-to-bottom order:
 |---|---|---|---|
 | 1 | **Header** | Text | Plugin name: "Shot Styles" |
 | 2 | **Subtitle** | Text | "Create reusable Paint Styles" |
-| 3 | **Folder Input** | Text field | Label: "Folder". Default: "Picture". Editable. |
-| 4 | **Base Name Input** | Text field | Label: "Style Name". Default: "Shot". Editable. |
-| 5 | **Starting Number** | Read-only text | Label: "Next". Displays the next number (e.g., "016"). |
-| 6 | **Padding Dropdown** | Select | Options: "2 digits", "3 digits", "4 digits". Default: "3 digits". |
-| 7 | **Duplicate Checkbox** | Checkbox | Label: "Reuse existing image styles". Default: unchecked. |
-| 8 | **Create Button** | Primary button | Label: "Create Styles". |
-| 9 | **Footer** | Text | Displays: "{N} selected". |
+| 3 | **Use Frame Names Toggle** | Toggle switch | Label: "Use frame names". Default: OFF. When ON, hides elements 6, 7, 8. *(Phase 6)* |
+| 4 | **Target Group Browser** | Tree panel | Scrollable tree of existing style groups with 📁/🖼️ icons. Includes "+ New folder…" action. *(Phase 6)* |
+| 5 | **Folder Input** | Text field | Label: "Folder". Default: "Picture". Accepts `/` for deep nesting. |
+| 6 | **Base Name Input** | Text field | Label: "Style Name". Default: "Shot". *Hidden when toggle ON.* |
+| 7 | **Starting Number** | Read-only text | Label: "Next". Displays the next number (e.g., "016"). *Hidden when toggle ON.* |
+| 8 | **Padding Dropdown** | Select | Options: "2 digits", "3 digits", "4 digits". Default: "3 digits". *Hidden when toggle ON.* |
+| 9 | **Duplicate Checkbox** | Checkbox | Label: "Reuse existing image styles". Default: unchecked. |
+| 10 | **Create Button** | Primary button | Label: "Create Styles". Dark filled (#09090b). |
+| 11 | **Status Bar** | Text | Processing/success/error messages. |
+| 12 | **Footer** | Text | Displays: "{N} selected". |
 
 ### 5.2 UI → Plugin Messages
 
-See [agent.md §6.2](file:///c:/Users/usman/inage-styler/docs/agent.md) for the full message protocol.
+| Message Type | Payload | When |
+|---|---|---|
+| `createStyles` | `{ folder, baseName, padding, duplicateDetection, autoApply, useFrameNames }` | User clicks "Create Styles". |
+| `updateSettings` | `{ key: string, value: any }` | User changes a setting in the UI. |
+| `requestNextNumber` | `{ folder, baseName }` | UI requests the current next number. |
+| `requestGroups` | `{}` | UI requests a refresh of existing groups. *(Phase 6)* |
 
 ### 5.3 Plugin → UI Messages
 
-See [agent.md §6.1](file:///c:/Users/usman/inage-styler/docs/agent.md) for the full message protocol.
+| Message Type | Payload | When |
+|---|---|---|
+| `selectionChange` | `{ count: number }` | User changes selection in Figma. |
+| `settingsLoaded` | `{ folder, baseName, padding, duplicateDetection, autoApply, useFrameNames, targetGroup }` | Plugin initializes and loads stored settings. |
+| `nextNumber` | `{ next: number, formatted: string }` | After counter detection completes. |
+| `progress` | `{ current: number, total: number }` | During style creation (for large batches). |
+| `complete` | `{ created: number, skipped: number, reused: number, reasons: string[] }` | Pipeline finishes. |
+| `error` | `{ message: string }` | Unrecoverable error. |
+| `existingGroups` | `{ groups: GroupNode[] }` | Sends the parsed group tree to the UI. *(Phase 6)* |
 
 ---
 
@@ -302,19 +376,23 @@ See [agent.md §6.1](file:///c:/Users/usman/inage-styler/docs/agent.md) for the 
 
 | Key | Type | Default | Constraints |
 |---|---|---|---|
-| `folder` | `string` | `"Picture"` | Non-empty. Max 100 characters. No `/` characters (added automatically). |
+| `folder` | `string` | `"Picture"` | Non-empty. Max 100 characters. Accepts `/` for deep nesting. |
 | `baseName` | `string` | `"Shot"` | Non-empty. Max 100 characters. |
 | `padding` | `number` | `3` | One of: `2`, `3`, `4`. |
 | `duplicateDetection` | `boolean` | `false` | — |
 | `autoApply` | `boolean` | `true` | — |
+| `useFrameNames` | `boolean` | `false` | *(Phase 6)* |
+| `targetGroup` | `string` | `""` | Empty = use folder input value. *(Phase 6)* |
 
 ### 6.2 Runtime Data
 
 | Data | Source | Lifecycle |
 |---|---|---|
 | Current selection | `figma.currentPage.selection` | Read on each trigger; not cached. |
-| Existing Paint Styles | `figma.getLocalPaintStyles()` | Read on each trigger for counter detection and duplicate checking. |
+| Existing Paint Styles | `figma.getLocalPaintStyles()` | Read on each trigger for counter detection, duplicate checking, and group tree building. |
 | Created styles (current run) | Internal array | Exists only during a single pipeline execution. |
+| Group tree | Parsed from existing Paint Styles | Rebuilt on init and after each pipeline run. *(Phase 6)* |
+| Name collision tracker | Internal `Map<string, number>` | Tracks frame name usage counts during a run. *(Phase 6)* |
 
 ---
 
@@ -330,6 +408,10 @@ See [agent.md §6.1](file:///c:/Users/usman/inage-styler/docs/agent.md) for the 
 | §5.6 Counter Detection | FR-NUM-01 through FR-NUM-04 |
 | §5.7 Duplicate Detection | FR-DUP-01 through FR-DUP-05 |
 | §5.8 Apply Newly Created Style | FR-STY-04 |
+| §5.9 Frame Name Preservation | FR-FRN-01 through FR-FRN-07 |
+| §5.10 Group Browser | FR-GRP-01 through FR-GRP-10 |
+| §5.11 Deep Nesting | FR-NEST-01 through FR-NEST-06 |
+| §5.12 Friendly UX Polish | NFR-UXP-01 through NFR-UXP-09 |
 | §6 UI Requirements | §5.1 (UI Layout) |
 | §7 Settings | FR-SET-01 through FR-SET-04 |
 | §8 Error Handling | FR-ERR-01 through FR-ERR-04 |
@@ -369,3 +451,39 @@ See [agent.md §6.1](file:///c:/Users/usman/inage-styler/docs/agent.md) for the 
 |---|---|---|
 | AC-11 | Keyboard-only workflow | The entire create-styles workflow can be completed using only Tab, Enter, and Escape keys. |
 | AC-12 | Dark mode | All UI elements are legible and correctly styled in Figma's dark mode. |
+
+### 8.4 Phase 6 — Frame Name Preservation
+
+| # | Criterion | Pass Condition |
+|---|---|---|
+| AC-13 | Frame name toggle ON | With toggle ON, selecting a frame named "hero-banner" with folder "Marketing" creates style `Marketing/hero-banner`. |
+| AC-14 | Name collision | With toggle ON, selecting 3 frames all named "card" creates `Picture/card`, `Picture/card (2)`, `Picture/card (3)`. |
+| AC-15 | Toggle persistence | Toggling ON, closing and reopening the plugin, shows the toggle still ON. |
+| AC-16 | Field visibility | When toggle is ON, Style Name, Next Number, and Padding fields are hidden. When OFF, they are visible. |
+
+### 8.5 Phase 6 — Group Browser
+
+| # | Criterion | Pass Condition |
+|---|---|---|
+| AC-17 | Group tree display | After creating styles in folders "Picture" and "Marketing/Social", reopening the plugin shows both groups in the tree with correct nesting. |
+| AC-18 | Group selection | Clicking "Marketing/Social" in the tree updates the breadcrumb and uses that path as the folder for new styles. |
+| AC-19 | New folder creation | Clicking "+ New folder…", typing "Campaigns/Summer", and pressing Enter adds the group to the tree and selects it. |
+| AC-20 | Empty state | On a file with no existing Paint Styles, the group browser shows the empty state message with "+ New folder…" still available. |
+| AC-21 | Post-creation refresh | After creating styles, the group tree updates to include any new groups created during the run. |
+
+### 8.6 Phase 6 — Deep Nesting
+
+| # | Criterion | Pass Condition |
+|---|---|---|
+| AC-22 | Slash-separated folders | Typing "A/B/C/D" in the folder input and creating styles produces styles under the path `A/B/C/D/Shot 001`. |
+| AC-23 | Breadcrumb preview | Typing "Marketing/Social/Instagram" shows a breadcrumb preview below the input: `📁 Marketing / Social / Instagram`. |
+| AC-24 | Deep nesting warning | Creating a path with 6+ levels shows a non-blocking helper text warning. |
+
+### 8.7 Phase 6 — UX Polish
+
+| # | Criterion | Pass Condition |
+|---|---|---|
+| AC-25 | Design system | Plugin uses zinc-gray palette with ember accent, DM Sans font, hairline borders, and generous rounding. |
+| AC-26 | Micro-animations | Toggle switch bounces, group expand/collapse slides, status bar slides in — all smooth at 60fps. |
+| AC-27 | Reduced motion | With `prefers-reduced-motion: reduce`, all animations are instant (0ms duration). |
+| AC-28 | Helper text | Contextual helper text appears below the toggle and folder input. |
